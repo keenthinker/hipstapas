@@ -1,8 +1,8 @@
-const { password } = require('hipstapas.core')
-const { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter } = require('../modules/utils');
-const { logEndpointCall } = require('../modules/logger');
+import { password } from 'hipstapas.core';
+import { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter } from '../modules/utils.js';
+import { logEndpointCall } from '../modules/logger.js';
 
-module.exports = async (req, res) => {
+export default async function (req, res) {
     let resultsCount = 1;
     let lengthMin = 16;
     let lengthMax = 32;

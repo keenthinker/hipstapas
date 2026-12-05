@@ -17,4 +17,4 @@ function evaluateBooleanQueryParameter(p) {
         return result;
 }
 
-module.exports = { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter };
+export { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter };

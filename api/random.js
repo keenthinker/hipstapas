@@ -1,8 +1,8 @@
-const { random } = require('hipstapas.core')
-const { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter } = require('../modules/utils');
-const { logEndpointCall } = require('../modules/logger');
+import { random } from 'hipstapas.core';
+import { firstItemIfArrayHasLengthOne, executeIfConditionIsMet, evaluateBooleanQueryParameter } from '../modules/utils.js';
+import { logEndpointCall } from '../modules/logger.js';
 
-module.exports = async (req, res) => {
+export default async function (req, res) {
     let min = 1;
     let max = 1048576;
     let resultsCount = 1;

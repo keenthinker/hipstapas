@@ -1,8 +1,8 @@
-const { wordlist } = require('hipstapas.core')
-const { firstItemIfArrayHasLengthOne, executeIfConditionIsMet } = require('../modules/utils');
-const { logEndpointCall } = require('../modules/logger');
+import { wordlist } from 'hipstapas.core';
+import { firstItemIfArrayHasLengthOne, executeIfConditionIsMet } from '../modules/utils.js';
+import { logEndpointCall } from '../modules/logger.js';
 
-module.exports = async (req, res) => {
+export default async function (req, res) {
     let resultsCount = 1;
     // generate 6 words by (EFF) default
     let words = 6;
