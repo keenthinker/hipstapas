@@ -1,6 +1,6 @@
 {
   "name": "hipstapas",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Hipster Password Software as a Service - https://hipstapas.dev",
   "main": "index.js",
   "type": "module",
@@ -27,6 +27,6 @@
   },
   "homepage": "https://github.com/keenthinker/hipstapas#readme",
   "dependencies": {
-    "hipstapas.core": "^2.0.0"
+    "hipstapas.core": "^2.0.1"
   }
 }
