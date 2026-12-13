@@ -1,6 +1,6 @@
 {
   "name": "hipstapas",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Hipster Password Software as a Service - https://hipstapas.dev",
   "main": "index.js",
   "type": "module",
@@ -18,7 +18,9 @@
     "uuid",
     "wordlist",
     "random",
-    "hipstapas.dev"
+    "hipstapas.dev",
+    "passphrase",
+    "eff"
   ],
   "author": "keenthinker.com",
   "license": "MIT",
@@ -27,6 +29,10 @@
   },
   "homepage": "https://github.com/keenthinker/hipstapas#readme",
   "dependencies": {
-    "hipstapas.core": "^2.0.1"
+    "@modelcontextprotocol/server": "^2.5.0",
+    "hipstapas.core": "^2.0.1",
+    "hipstapas.mcp": "^0.2.0",
+    "mcp-handler": "^2.5.0",
+    "zod": "^4.6.7"
   }
 }

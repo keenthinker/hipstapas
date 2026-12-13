@@ -230,6 +230,17 @@
               <p class="mb-4">💡 Transparent, open source, highly configurable REST API for generating random phrases with tons of different options and a default one. Description of the API definition: <a href="apidefinition.yaml" class="text-primary text-decoration-none fw-bold">apidefinition.yaml</a>.</p>
               <p class="mb-4">❓ Secure phrases generation is always needed. There are a lot of autonomous applications and services running in the background that need to have rotating passwords.</p>
               <p class="mb-4">👩‍💻 Using a standard REST API the process of creating passwords can be automated whenever needed. Mobile, web and desktop applications can utilise the API to support the users for such repetitive tasks that need to produce unique and strong output.</p>
+              <p class="mb-4">🤖 Use hipstapas with MCP to generate passwords, passphrases, UUIDs, and random numbers from VS Code, Claude, or another Model Context Protocol (MCP) client.</p>
+              <ul class="list-unstyled tech-list fs-6 mb-3">
+                <li class="mb-3">
+                  <strong class="text-body">Hosted:</strong> 
+                  Connect using Streamable HTTP at <code class="text-break">https://hipstapas.dev/api/mcp</code>. No local installation is required.
+                </li>
+                <li>
+                  <strong class="text-body">Local:</strong> 
+                  Run <a href="https://www.npmjs.com/package/hipstapas.mcp" class="text-primary text-decoration-none fw-bold">hipstapas.mcp</a> with Node.js 22 or later and a client that supports <code>stdio</code>. Generation runs on your machine without calling the hosted API.
+                </li>
+              </ul>
               
               <div class="my-5 d-flex flex-wrap gap-3">
                 <a href="https://github.com/keenthinker/hipstapas.cli" target="_blank" rel="noopener" class="btn btn-dark rounded-3 px-4 py-2 border-0 shadow-sm fs-6">
@@ -237,6 +248,12 @@
                 </a>
                 <a href="https://www.npmjs.com/package/hipstapas.core" target="_blank" rel="noopener" class="btn btn-outline-danger rounded-3 px-4 py-2 fs-6">
                   <i class="fab fa-npm me-2"></i>hipstapas.core
+                </a>
+                <a href="https://www.npmjs.com/package/hipstapas.mcp" target="_blank" rel="noopener" class="btn btn-outline-success rounded-3 px-4 py-2 fs-6">
+                  <i class="fab fa-npm me-2"></i>hipstapas.mcp
+                </a>
+                <a href="https://github.com/keenthinker/hipstapas#use-hipstapas-with-mcp" target="_blank" rel="noopener" class="btn btn-outline-success rounded-3 px-4 py-2 fs-6">
+                  MCP setup (VSCode &amp; Claude)
                 </a>
               </div>
 
