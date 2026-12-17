@@ -3,12 +3,22 @@
   "name": "io.github.keenthinker/hipstapas",
   "title": "hipstapas",
   "description": "Generate passwords, EFF passphrases, UUIDs and secure random numbers via MCP.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "websiteUrl": "https://hipstapas.dev/docs#mcp",
   "repository": {
     "url": "https://github.com/keenthinker/hipstapas",
     "source": "github"
   },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "hipstapas.mcp",
+      "version": "0.3.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

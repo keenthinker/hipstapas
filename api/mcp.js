@@ -8,7 +8,7 @@ const mcpHandler = createMcpHandler(
     {
         serverInfo: {
             name: "hipstapas-mcp",
-            version: "0.2.0",
+            version: "0.3.0",
         },
     },
 );
