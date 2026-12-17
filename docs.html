@@ -117,6 +117,12 @@
             word-break: break-all;
         }
 
+        .code-box pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
         .table .documentation {
             font-size: 0.875rem;
             color: var(--bs-secondary-color);
@@ -199,6 +205,7 @@
                   <li class="py-1 border-0"><a href="#uuid" class="text-decoration-none text-muted">3.2 UUID (<code>/uuid</code>)</a></li>
                   <li class="py-1 border-0"><a href="#wordlist" class="text-decoration-none text-muted">3.3 EFF wordlist (<code>/wordlist</code>)</a></li>
                   <li class="py-1 border-0"><a href="#random" class="text-decoration-none text-muted">3.4 Random number (<code>/random</code>)</a></li>
+                  <li class="py-1 border-0"><a href="#mcp" class="text-decoration-none text-muted">3.5 MCP server (<code>/mcp</code>)</a></li>
                 </ul>
               </li>
               <li class="mb-2"><a href="#policy" class="text-decoration-none text-body">4. Custom policy</a></li>
@@ -221,7 +228,7 @@
             <div id="methods" class="slick-card p-4 p-md-5 h-100">
               <h2 class="h4 fw-bold mb-3 text-body">1. Supported <span class="redunderline">HTTP methods</span></h2>
               <p class="text-muted mb-4">
-                Currently all API endpoints support only the HTTP <code>GET</code> method. Accepting HTTP <code>POST</code> is work in progress.
+                Currently all REST API endpoints support only the HTTP <code>GET</code> method. Accepting HTTP <code>POST</code> for them is work in progress. The hosted MCP server (<a href="#mcp" class="text-primary text-decoration-none">3.5</a>) is the exception: MCP clients connect to it using Streamable HTTP.
               </p>
               <div class="code-box">
                 <div class="small text-muted mb-1">Base API address</div>
@@ -233,7 +240,7 @@
             <div id="options" class="slick-card p-4 p-md-5 h-100">
               <h2 class="h4 fw-bold mb-3 text-body">2. Generation <span class="redunderline">options</span></h2>
               <p class="text-muted mb-3">
-                Since currently only <code>GET</code> methods exist, all options should be set using <strong>query parameters</strong>. Every endpoint supports a <code>resultsCount</code> query parameter that controls how many items are returned at once.
+                Since the REST endpoints currently only support <code>GET</code>, all their options should be set using <strong>query parameters</strong>. Every REST endpoint supports a <code>resultsCount</code> query parameter that controls how many items are returned at once.
               </p>
               <p class="text-muted mb-3">
                 Example: <a href="https://hipstapas.dev/api/?resultsCount=5" target="_blank" rel="noopener" class="text-primary text-decoration-none">https://hipstapas.dev/api/?resultsCount=5</a> generates 5 phrases at once and returns a JSON array containing the newly generated strings.
@@ -363,7 +370,7 @@
           </div>
         </div>
 
-        <div id="random" class="slick-card p-4 p-md-5">
+        <div id="random" class="slick-card p-4 p-md-5 mb-4">
           <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
             <h3 class="h4 fw-bold mb-0 text-body">3.4 Random number</h3>
             <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 px-3 py-2">GET /api/random</span>
@@ -403,6 +410,58 @@
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div id="mcp" class="slick-card p-4 p-md-5">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <h3 class="h4 fw-bold mb-0 text-body">3.5 MCP server</h3>
+            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-10 px-3 py-2">Streamable HTTP /api/mcp</span>
+          </div>
+          <p class="text-muted mb-4">
+            Use the Model Context Protocol (MCP) to generate passwords, EFF passphrases, UUIDs, and random numbers straight from your editor or AI assistant - the same generators as the REST endpoints above, exposed as MCP tools. Connect your client to the hosted MCP server using Streamable HTTP. Nothing needs to be installed locally.
+          </p>
+          <div class="code-box mb-4">
+            <div class="small text-muted mb-1">Hosted MCP server address</div>
+            <span class="fw-bold text-primary">https://hipstapas.dev/api/mcp</span>
+          </div>
+
+          <h4 class="h6 fw-bold text-uppercase text-muted mb-3">Client setup</h4>
+          <p class="text-muted mb-2">
+            <strong>VS Code:</strong> Add this to your workspace's <code>.vscode/mcp.json</code> (merge the entry into <code>servers</code> if it already exists):
+          </p>
+          <div class="code-box mb-4">
+            <pre><code>{
+  "servers": {
+    "hipstapas": {
+      "type": "http",
+      "url": "https://hipstapas.dev/api/mcp"
+    }
+  }
+}</code></pre>
+          </div>
+          <p class="text-muted mb-2">
+            <strong>Claude Code:</strong> Run this from your project directory:
+          </p>
+          <div class="code-box mb-4">
+            <pre><code>claude mcp add --transport http hipstapas https://hipstapas.dev/api/mcp</code></pre>
+          </div>
+          <p class="text-muted mb-4">
+            <strong>Claude (web or desktop):</strong> Add the same URL as a <a href="https://claude.com/docs/connectors/custom/add-unlisted" target="_blank" rel="noopener" class="text-primary text-decoration-none">custom connector</a> if your account supports custom connectors. For other clients, use the URL wherever they accept a remote MCP server over Streamable HTTP.
+          </p>
+          <p class="text-muted mb-4">
+            Once connected, try asking: <em>"Use hipstapas to generate three UUIDs."</em>
+          </p>
+
+          <h4 class="h6 fw-bold text-uppercase text-muted mb-3">Local alternative</h4>
+          <p class="text-muted mb-2">
+            Prefer to generate values on your own machine without calling the hosted API? Use the <a href="https://www.npmjs.com/package/hipstapas.mcp" target="_blank" rel="noopener" class="text-primary text-decoration-none">hipstapas.mcp npm package</a> as a local <code>stdio</code> server (Node.js 22 or later required) and configure your client to launch:
+          </p>
+          <div class="code-box mb-4">
+            <pre><code>npx --yes --package=hipstapas.mcp hipstapas-mcp</code></pre>
+          </div>
+          <p class="text-muted mb-0">
+            <strong>Please note:</strong> MCP results can enter your client's chat history or model context - with the hosted server as well as with local generation. For credentials that should stay out of chat, use <a href="https://www.npmjs.com/package/hipstapas.core" target="_blank" rel="noopener" class="text-primary text-decoration-none">hipstapas.core</a> directly.
+          </p>
         </div>
       </div>
     </section>
