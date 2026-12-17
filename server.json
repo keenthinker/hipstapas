@@ -7,13 +7,6 @@
   "websiteUrl": "https://hipstapas.dev/docs#mcp",
   "icons": [
     {
-      "src": "https://hipstapas.dev/icon.png",
-      "mimeType": "image/png",
-      "sizes": [
-        "512x512"
-      ]
-    },
-    {
       "src": "https://hipstapas.dev/icon.svg",
       "mimeType": "image/svg+xml",
       "sizes": [
